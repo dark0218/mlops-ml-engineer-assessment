@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/ABHISHEK/Downloads/MLOps-Project-01-End-to-End-Machine-Learning-Pipeline/mlruns/0/e8dfef6be2e54b1db594c10987fe8d2a/artifacts
+end_time: 1769710231840
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: e8dfef6be2e54b1db594c10987fe8d2a
+run_name: mercurial-crow-675
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1769710226322
+status: 3
+tags: []
+user_id: ABHISHEK

@@ -10,10 +10,11 @@ from urllib.parse import urlparse
 # -----------------------------------------------------
 def evaluate(data_path, model_path):
     data = pd.read_csv(data_path)
-    X = data.drop(columns=['Outcome'])
-    y = data['Outcome']
+    y = data.iloc[:, 1].map({'M': 1, 'B': 0})
+    X = data.iloc[:, 2:]
 
-    mlflow.set_tracking_uri(os.environ['MLFLOW_TRACKING_URI'])
+    mlflow.set_tracking_uri("file:./mlruns")
+
 
     # Load the model from the models folder
     model = pickle.load(open(model_path, 'rb'))
@@ -27,13 +28,12 @@ def evaluate(data_path, model_path):
 # -----------------------------------------------------
 
 if __name__ == "__main__":
-    # Load environment variables from .env file
     load_dotenv()
 
-    # Load parameters from param.yaml
-    params = yaml.safe_load(open('params.yaml'))['test']
+    params = yaml.safe_load(open('params.yaml'))['evaluate']
 
     evaluate(
         params['data'],
         params['model'],
     )
+

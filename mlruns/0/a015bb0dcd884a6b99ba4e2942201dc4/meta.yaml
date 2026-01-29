@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/ABHISHEK/Downloads/MLOps-Project-01-End-to-End-Machine-Learning-Pipeline/mlruns/0/a015bb0dcd884a6b99ba4e2942201dc4/artifacts
+end_time: 1769710235591
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: a015bb0dcd884a6b99ba4e2942201dc4
+run_name: judicious-fly-238
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1769710235542
+status: 3
+tags: []
+user_id: ABHISHEK

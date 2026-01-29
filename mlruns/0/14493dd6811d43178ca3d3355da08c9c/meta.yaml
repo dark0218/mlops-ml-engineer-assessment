@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/ABHISHEK/Downloads/MLOps-Project-01-End-to-End-Machine-Learning-Pipeline/mlruns/0/14493dd6811d43178ca3d3355da08c9c/artifacts
+end_time: 1769708900382
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 14493dd6811d43178ca3d3355da08c9c
+run_name: upbeat-steed-73
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1769708900326
+status: 3
+tags: []
+user_id: ABHISHEK

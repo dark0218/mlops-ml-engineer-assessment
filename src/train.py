@@ -48,10 +48,12 @@ def train(data_path,
     # print("**********************************")
 
     data = pd.read_csv(data_path)
-    X = data.drop(columns=['Outcome'])
-    y = data['Outcome']
+# Dataset format: ID, Diagnosis, features...
+    y = data.iloc[:, 1].map({'M': 1, 'B': 0})   # Diagnosis column
+    X = data.iloc[:, 2:]
 
-    mlflow.set_tracking_uri(os.environ['MLFLOW_TRACKING_URI'])
+
+    mlflow.set_tracking_uri("file:./mlruns")
 
     # start the mlflow run 
     with mlflow.start_run():
@@ -66,23 +68,19 @@ def train(data_path,
             'min_samples_leaf':     [1, 2],
         }
 
-        # Perform hyperparameter tuning
         grid_search = hyperparameter_tuning(X_train, y_train, param_grid)
-
-        # Get the best model
         best_model = grid_search.best_estimator_
+
+
 
         # Predict and evaluate the best model
         y_pred = best_model.predict(X_test)
         model_accuracy_score = accuracy_score(y_test, y_pred)
         print("INFO: Best Model Accuracy:", model_accuracy_score)
 
-        # Log additional metrics 
-        mlflow.log_metric("accuracy", model_accuracy_score)
-        mlflow.log_param("best_n_estimators", grid_search.best_params_['n_estimators'])
-        mlflow.log_param("best_max_depth", grid_search.best_params_['max_depth'])
-        mlflow.log_param("best_samples_split", grid_search.best_params_['min_samples_split'])
-        mlflow.log_param("best_samples_leaf", grid_search.best_params_['min_samples_leaf'])
+        mlflow.log_param("n_estimators", n_estimators)
+        mlflow.log_param("max_depth", max_depth)
+
 
         # Log the confusion matrix and classification report
         cm = confusion_matrix(y_test, y_pred)
@@ -120,12 +118,12 @@ if __name__ == "__main__":
     load_dotenv()
 
     # Load parameters from param.yaml
-    params = yaml.safe_load(open('params.yaml'))['train']
+params = yaml.safe_load(open('params.yaml'))['train']
 
-    train(
-        params['input'],
-        params['output'],
-        params['random_state'],
-        params['n_estimators'],
-        params['max_depth'],
-    )
+train(
+    params['data'],
+    params['model'],
+    params['random_state'],
+    params['n_estimators'],
+    params['max_depth'],
+)

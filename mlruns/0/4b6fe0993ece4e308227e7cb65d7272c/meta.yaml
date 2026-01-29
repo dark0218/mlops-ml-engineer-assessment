@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/ABHISHEK/Downloads/MLOps-Project-01-End-to-End-Machine-Learning-Pipeline/mlruns/0/4b6fe0993ece4e308227e7cb65d7272c/artifacts
+end_time: 1769710376700
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 4b6fe0993ece4e308227e7cb65d7272c
+run_name: bemused-whale-574
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1769710365390
+status: 3
+tags: []
+user_id: ABHISHEK
